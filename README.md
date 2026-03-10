@@ -66,7 +66,7 @@ Aplikasi ini mendukung perangkat Android dengan spesifikasi:
 
 ## 📦 Aplikasi Contoh (Ready-to-Use)
 Jika Anda tidak ingin melakukan build dari source code, Anda dapat mengunduh aplikasi yang sudah jadi:
-- **[Download RCESP Sample App (APK)](Android/RCESP/app-release.apk)**
+- **[Download RCESP Sample App (APK)](Android/RCESP/app-debug.apk)**
 
 ## ⚠️ Troubleshooting
 - **Tidak Menemukan Device**: Pastikan GPS/Lokasi dan Bluetooth pada HP sudah aktif sebelum melakukan scan.
