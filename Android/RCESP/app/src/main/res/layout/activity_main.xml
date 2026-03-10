@@ -193,131 +193,223 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="340dp"
         android:layout_height="match_parent"
         android:layout_gravity="end"
-        android:orientation="vertical"
         android:background="@color/drawer_background"
-        android:padding="20dp"
-        android:clickable="true"
-        android:focusable="true">
-
-        <TextView
-            android:id="@+id/txtSettingsTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="SETTINGS"
-            android:textColor="@color/text_primary"
-            android:textStyle="bold"
-            android:textSize="22sp"
-            android:layout_marginBottom="24dp"/>
-
-        <Button
-            android:id="@+id/btnTheme"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="🌙 / ☀️   SWITCH THEME"
-            android:backgroundTint="#424242"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"
-            android:textAlignment="textStart"
-            android:paddingStart="20dp"/>
-
-        <Button
-            android:id="@+id/btnMapping"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="🎮  BUTTON MAPPING"
-            android:backgroundTint="#424242"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"
-            android:textAlignment="textStart"
-            android:paddingStart="20dp"/>
-
-        <Button
-            android:id="@+id/btnShowScanner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="📡  OPEN DEVICE SCANNER"
-            android:backgroundTint="#424242"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"
-            android:textAlignment="textStart"
-            android:paddingStart="20dp"/>
+        android:scrollbarThumbVertical="@android:color/darker_gray"
+        android:scrollbars="vertical">
 
         <LinearLayout
-            android:id="@+id/layoutScannerContainer"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:visibility="gone"
-            android:background="@color/app_background"
-            android:padding="10dp"
-            android:layout_marginTop="5dp">
-
-            <Button
-                android:id="@+id/btnStartScan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="START SCAN"
-                android:backgroundTint="#009688"
-                android:textColor="#FFFFFF"/>
-
-            <ProgressBar
-                android:id="@+id/progressBar"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:layout_gravity="center"
-                android:visibility="gone"
-                android:layout_marginTop="8dp"/>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvDeviceList"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="10dp"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/layoutMappingContainer"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:visibility="gone"
-            android:background="@color/app_background"
-            android:padding="10dp"
-            android:layout_marginTop="5dp">
+            android:padding="20dp"
+            android:clickable="true"
+            android:focusable="true">
 
             <TextView
+                android:id="@+id/txtSettingsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SETTINGS"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:textSize="22sp"
+                android:layout_marginBottom="24dp"/>
+
+            <!-- 1. Tombol Night/Day -->
+            <Button
+                android:id="@+id/btnTheme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Klik tombol di bawah untuk mengubah mapping, lalu tekan tombol di Joystick."
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                android:gravity="center"
-                android:layout_marginBottom="10dp"/>
+                android:text="🌙 / ☀️   SWITCH THEME"
+                android:backgroundTint="#424242"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"
+                android:textAlignment="textStart"
+                android:paddingStart="20dp"/>
 
-            <ListView
-                android:id="@+id/listMapping"
+            <!-- 2. Tombol Switch Mode (BARU) -->
+            <Button
+                android:id="@+id/btnSwitchMode"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:divider="@color/divider_color"
-                android:dividerHeight="1dp"/>
+                android:layout_height="wrap_content"
+                android:text="🔄 SWITCH TO CLASSIC MODE"
+                android:backgroundTint="#424242"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"
+                android:textAlignment="textStart"
+                android:paddingStart="20dp"/>
+
+            <!-- 3. Tombol MAPPING -->
+            <Button
+                android:id="@+id/btnMapping"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🎮  BUTTON MAPPING"
+                android:backgroundTint="#424242"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"
+                android:textAlignment="textStart"
+                android:paddingStart="20dp"/>
+
+            <!-- 4. Tombol VIBRATION -->
+            <Button
+                android:id="@+id/btnVibration"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📳  VIBRATION FEEDBACK"
+                android:backgroundTint="#424242"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"
+                android:textAlignment="textStart"
+                android:paddingStart="20dp"/>
+
+            <!-- 5. Tombol SCANNER -->
+            <Button
+                android:id="@+id/btnShowScanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📡  OPEN DEVICE SCANNER"
+                android:backgroundTint="#424242"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"
+                android:textAlignment="textStart"
+                android:paddingStart="20dp"/>
+
+            <!-- CONTAINER SCANNER -->
+            <LinearLayout
+                android:id="@+id/layoutScannerContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:background="@color/app_background"
+                android:padding="10dp"
+                android:layout_marginTop="5dp">
+
+                <Button
+                    android:id="@+id/btnStartScan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="START SCAN"
+                    android:backgroundTint="#009688"
+                    android:textColor="#FFFFFF"/>
+
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:layout_marginTop="8dp"/>
+
+                <!-- PENTING: RecyclerView di dalam ScrollView harus fixed height atau nested scrolling disabled -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvDeviceList"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="10dp"/>
+            </LinearLayout>
+
+            <!-- CONTAINER MAPPING -->
+            <LinearLayout
+                android:id="@+id/layoutMappingContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:background="@color/app_background"
+                android:padding="10dp"
+                android:layout_marginTop="5dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Klik tombol di bawah untuk mengubah mapping, lalu tekan tombol di Joystick."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:layout_marginBottom="10dp"/>
+
+                <!-- ListView di dalam ScrollView juga tricky, mending set height fix atau pakai LinearLayout manual -->
+                <!-- Untuk amannya, set height fix sementara biar bisa di-scroll di dalamnya -->
+                <ListView
+                    android:id="@+id/listMapping"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    android:divider="@color/divider_color"
+                    android:dividerHeight="1dp"/>
+
+            </LinearLayout>
+
+            <!-- CONTAINER VIBRATION -->
+            <LinearLayout
+                android:id="@+id/layoutVibrationContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:background="@color/app_background"
+                android:padding="16dp"
+                android:layout_marginTop="5dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Vibration Settings"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="10dp"/>
+
+                <Switch
+                    android:id="@+id/switchVibration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Enable Vibration"
+                    android:textColor="@color/text_primary"
+                    android:checked="true"
+                    android:layout_marginBottom="15dp"/>
+
+                <TextView
+                    android:id="@+id/txtVibLevel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Strength: Medium"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"/>
+
+                <SeekBar
+                    android:id="@+id/seekVibration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="2"
+                    android:progress="1"
+                    android:layout_marginBottom="15dp"/>
+
+                <Button
+                    android:id="@+id/btnSaveVibration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="SAVE SETTINGS"
+                    android:backgroundTint="#009688"
+                    android:textColor="#FFFFFF"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Versi 1.2"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="50dp"/> <!-- Kasih margin bawah biar ga mepet -->
 
         </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Versi 1.1"
-            android:textColor="@color/text_secondary"
-            android:textSize="10sp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="20dp"/>
-
-    </LinearLayout>
+    </ScrollView>
 
 </androidx.drawerlayout.widget.DrawerLayout>
