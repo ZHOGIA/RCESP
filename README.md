@@ -59,10 +59,20 @@ Pastikan UUID pada kodingan ESP32 dan Android sesuai:
 3. Scan dan pilih **"RCESP_REP"**.
 4. Jika sukses, status berubah jadi **CONNECTED (READY!)**.
 
+## 📱 Kompatibilitas Android
+Aplikasi ini mendukung perangkat Android dengan spesifikasi:
+- **Minimum SDK**: 28 (Android 9.0 Pie)
+- **Konektivitas**: Izin Bluetooth & Lokasi (GPS)
+
+## 📦 Aplikasi Contoh (Ready-to-Use)
+Jika Anda tidak ingin melakukan build dari source code, Anda dapat mengunduh aplikasi yang sudah jadi:
+- **[Download RCESP Sample App (APK)](Android/RCESP/app-release.apk)** *(Pastikan file sudah tersedia di direktori tersebut)*
+
 ## ⚠️ Troubleshooting
 - **Tidak Menemukan Device**: Pastikan GPS/Lokasi dan Bluetooth pada HP sudah aktif sebelum melakukan scan.
 - **Konek tapi Gak Jalan**: Cek apakah jumper ENA/ENB sudah dilepas dan kabel GND sudah terhubung bersama.
 - **Aplikasi Crash**: Cek perizinan (Permissions) di pengaturan aplikasi HP kamu.
+- **Versi Terlalu Rendah**: Pastikan Android Anda versi 9.0 (SDK 28) atau di atasnya.
 
 ---
 Dibuat oleh **Zhogia** untuk User - Project RCESP 2025
