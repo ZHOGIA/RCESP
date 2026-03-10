@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="16dp"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical">
+
+    <!-- Label Tombol (Misal: Gas, Rem, Button A) -->
+    <TextView
+        android:id="@+id/txtMapLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Gas (Throttle)"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- Nilai Tombol Saat Ini (Misal: AXIS_RTRIGGER) -->
+    <TextView
+        android:id="@+id/txtMapValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="AXIS_RT"
+        android:textColor="@color/teal_200"
+        android:textSize="14sp"
+        android:fontFamily="monospace"
+        android:background="#333333"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:backgroundTint="#424242"/>
+
+</LinearLayout>
