@@ -1,4 +1,4 @@
-# 🏎️ RC Drift ESP32 - VeloLux Edition
+# 🏎️ RC Drift ESP32
 
 Proyek modifikasi mobil RC Drift skala 1:10 menjadi pintar menggunakan ESP32 dan dikendalikan lewat smartphone Android melalui Bluetooth Low Energy (BLE). Mendukung kontrol analog yang halus dan penggunaan Gamepad (Rexus Daxa Asteria) via USB OTG.
 
